@@ -286,7 +286,21 @@ local lazy_plugins = {
 				enabled = false,
 				overrides = { preview = { enabled = true } },
 			})
-			vim.keymap.set("n", "<Leader>mp", "<cmd>RenderMarkdown preview<CR>", { desc = "[Code] Preview markdown (side window)" })
+			vim.keymap.set("n", "<Leader>mp", function()
+				local src_buf = vim.api.nvim_get_current_buf()
+				require("render-markdown").preview()
+				local preview = require("render-markdown.core.preview")
+				local dst_buf = preview.buffers[src_buf]
+				if dst_buf then
+					vim.api.nvim_create_autocmd("BufWipeout", {
+						buffer = dst_buf,
+						once = true,
+						callback = function()
+							require("render-markdown.core.manager").set_buf(src_buf, false)
+						end,
+					})
+				end
+			end, { desc = "[Code] Preview markdown (side window)" })
 		end,
 	},
 	-- Show indentation guides.
