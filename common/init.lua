@@ -277,6 +277,18 @@ local lazy_plugins = {
 			})
 		end,
 	},
+	-- Markdown preview in a side window
+	{
+		"MeanderingProgrammer/render-markdown.nvim",
+		ft = { "markdown" },
+		config = function()
+			require("render-markdown").setup({
+				enabled = false,
+				overrides = { preview = { enabled = true } },
+			})
+			vim.keymap.set("n", "<Leader>mp", "<cmd>RenderMarkdown preview<CR>", { desc = "[Code] Preview markdown (side window)" })
+		end,
+	},
 	-- Show indentation guides.
 	{
 		"lukas-reineke/indent-blankline.nvim",
