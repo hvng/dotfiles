@@ -11,3 +11,6 @@
 
 [includeIf "gitdir:~/hhh/"]
     path = ~/dotfiles/local/.gitconfig-0
+
+[includeIf "gitdir:~/dotfiles/"]
+    path = ~/dotfiles/local/.gitconfig-0
